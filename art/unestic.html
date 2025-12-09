@@ -1,0 +1,2494 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unistic - عالم الفن </title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0f;
+            color: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        /* خلفية متحركة نابضة */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -3;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* شبكة ثلاثية الأبعاد متحركة */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0) rotateX(60deg); }
+            100% { transform: translateY(50px) rotateX(60deg); }
+        }
+
+        /* شعاع ضوئي متحرك */
+        .light-beam {
+            position: fixed;
+            top: -50%;
+            left: 50%;
+            width: 200px;
+            height: 200%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                transparent 100%);
+            transform: translateX(-50%) rotate(15deg);
+            animation: beamSweep 8s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes beamSweep {
+            0%, 100% { left: -10%; opacity: 0; }
+            50% { left: 110%; opacity: 1; }
+        }
+
+        /* شريط التنقل العائم */
+        nav {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            padding: 20px 50px;
+            border-radius: 100px;
+            z-index: 1000;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5), 0 0 100px rgba(102, 126, 234, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: navFloat 3s ease-in-out infinite;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes navFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* حالة الأيقونة المصغرة */
+        nav.minimized {
+            padding: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.8), 0 0 60px rgba(118, 75, 162, 0.6);
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { 
+                transform: translateX(-50%) scale(1);
+                box-shadow: 0 10px 40px rgba(102, 126, 234, 0.8), 0 0 60px rgba(118, 75, 162, 0.6);
+            }
+            50% { 
+                transform: translateX(-50%) scale(1.15);
+                box-shadow: 0 15px 60px rgba(102, 126, 234, 1), 0 0 100px rgba(118, 75, 162, 0.8);
+            }
+        }
+
+        nav.minimized .nav-content {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        nav.minimized .nav-icon {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .nav-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            transition: opacity 0.3s;
+        }
+
+        /* أيقونة القائمة المصغرة */
+        .nav-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-icon-text {
+            font-size: 2rem;
+            animation: rotateIcon 3s linear infinite;
+        }
+
+        @keyframes rotateIcon {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        nav.minimized:hover {
+            transform: translateX(-50%) scale(1.2);
+        }
+
+        /* عند التوسع من الأيقونة */
+        nav.expanded {
+            padding: 20px 50px;
+            width: auto;
+            height: auto;
+            border-radius: 100px;
+            background: rgba(0, 0, 0, 0.5);
+            animation: navFloat 3s ease-in-out infinite;
+        }
+
+        nav.expanded .nav-content {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        nav.expanded .nav-icon {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #f093fb, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: logoGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* قسم البطل */
+        .hero {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 150px 20px 100px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, #f093fb 30%, #4facfe 60%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: heroGradient 3s ease infinite, heroScale 4s ease-in-out infinite;
+            line-height: 1.1;
+            text-shadow: 0 10px 50px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes heroGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes heroScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-subtitle {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+            animation: subtitleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes subtitleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 25px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 100px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 10px 60px rgba(102, 126, 234, 0.8), 0 0 100px rgba(102, 126, 234, 0.5); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 60px rgba(102, 126, 234, 0.8);
+        }
+
+        /* الكرات الطائرة ثلاثية الأبعاد */
+        .floating-spheres {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .sphere {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent);
+            filter: blur(1px);
+            animation: floatSphere 20s ease-in-out infinite;
+        }
+
+        @keyframes floatSphere {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -100px) scale(1.2); }
+            50% { transform: translate(-50px, 50px) scale(0.8); }
+            75% { transform: translate(150px, 100px) scale(1.1); }
+        }
+
+        /* بطاقات المعرض */
+        .gallery-section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #fff, #f093fb, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .art-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: cardPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes cardPulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                box-shadow: 0 15px 60px rgba(102, 126, 234, 0.5);
+            }
+        }
+
+        .art-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .art-card::after {
+            content: '✨';
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .art-card:hover {
+            transform: translateY(-30px) scale(1.1) rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 40px 100px rgba(102, 126, 234, 0.8), 0 0 60px rgba(240, 147, 251, 0.6);
+            border-color: rgba(255, 255, 255, 0.8);
+            animation: none;
+        }
+
+        .art-card:hover::after {
+            opacity: 1;
+            top: 20px;
+            right: 20px;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.5) rotate(180deg); }
+        }
+
+        .art-emoji {
+            font-size: 8rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: emojiSpin 10s linear infinite;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes emojiSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .art-card:hover .art-emoji {
+            animation: emojiBounce 0.6s ease-in-out infinite;
+        }
+
+        @keyframes emojiBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.2); }
+        }
+
+        .art-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .art-desc {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* لوحة رسم تفاعلية */
+        .canvas-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        #drawingCanvas {
+            width: 100%;
+            max-width: 1200px;
+            height: 600px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #fff 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(102, 126, 234, 0.4);
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto 40px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            animation: canvasGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes canvasGlow {
+            0%, 100% {
+                box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(102, 126, 234, 0.4);
+                border-color: rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                box-shadow: 0 25px 100px rgba(0, 0, 0, 0.6), 0 0 100px rgba(240, 147, 251, 0.6), 0 0 150px rgba(79, 172, 254, 0.3);
+                border-color: rgba(240, 147, 251, 0.6);
+            }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: buttonGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(102, 126, 234, 0.7), 0 0 25px rgba(118, 75, 162, 0.5);
+            }
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .control-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.8), 0 0 40px rgba(118, 75, 162, 0.6);
+            animation: none;
+        }
+
+        .control-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .control-btn.active-mode {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            box-shadow: 0 8px 35px rgba(17, 153, 142, 0.7);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid #fff;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .color-option:hover {
+            transform: scale(1.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .color-option.active {
+            transform: scale(1.3);
+            box-shadow: 0 0 30px currentColor;
+            border-width: 4px;
+        }
+
+        .color-option[data-color="rainbow"] {
+            animation: rainbowRotate 3s linear infinite;
+        }
+
+        @keyframes rainbowRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* معرض ثلاثي الأبعاد دوار */
+        .carousel-3d {
+            padding: 100px 50px;
+            perspective: 2000px;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: carouselRotate 30s linear infinite;
+        }
+
+        @keyframes carouselRotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .carousel-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 300px;
+            height: 400px;
+            margin-left: -150px;
+            margin-top: -200px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+
+        .carousel-item:hover {
+            transform: scale(1.2) !important;
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.8);
+            z-index: 10;
+        }
+
+        /* لعبة مطابقة الألوان */
+        .game-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .game-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) rotateY(10deg);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.8);
+        }
+
+        .game-card.flipped {
+            animation: flipCard 0.6s;
+        }
+
+        @keyframes flipCard {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+
+        .game-card.matched {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            animation: matchSuccess 0.6s;
+        }
+
+        @keyframes matchSuccess {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .score-board {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .score-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* تذييل */
+        footer {
+            padding: 60px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+        }
+
+        footer p {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #fff, #f093fb, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* استجابة */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 30px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #drawingCanvas {
+                height: 400px;
+            }
+        }
+
+        /* جزيئات متطايرة */
+      #particle-container .particle {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFly 3s ease-out infinite;
+            z-index: -1;
+        body:not(.home-page)#particle-container{display:none;}
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 0;
+                transform: translateY(100%) scale(0);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+
+        /* جزيئات النص المتطايرة - ظاهرة دائماً */
+        .text-particle {
+            position: fixed;
+            font-size: 2rem;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: -1;
+            animation: textFloat 4s ease-out forwards;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        @keyframes textFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(360deg) scale(0);
+            }
+        }
+
+        /* تأثيرات خاصة للخلفية */
+        .background-text {
+            position: fixed;
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.03;
+            color: #fff;
+            pointer-events: none;
+            z-index: 1;
+            animation: bgTextFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgTextFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, -100px) rotate(10deg);
+            }
+            50% {
+                transform: translate(-50px, 50px) rotate(-10deg);
+            }
+            75% {
+                transform: translate(150px, 100px) rotate(5deg);
+            }
+        }
+
+        /* معرض الفنانين المشهورين */
+        .famous-artists-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .artists-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .artist-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.6);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .artist-frame {
+            width: 100%;
+            height: 400px;
+            background: #fff;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artist-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 3px solid #d4af37;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .artwork {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s;
+        }
+
+        .artist-card:hover .artwork {
+            transform: scale(1.05);
+        }
+
+        .artist-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .artist-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .artist-subtitle {
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .artist-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* المتحف ثلاثي الأبعاد */
+        .museum-3d-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .museum-info, .music-info, .learning-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .museum-intro, .music-intro, .learning-intro p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .museum-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .museum-scene {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            perspective: 1500px;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .museum-wall {
+            position: absolute;
+            width: 800px;
+            height: 500px;
+            left: 50%;
+            top: 50%;
+            margin-left: -400px;
+            margin-top: -250px;
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.9), rgba(50, 50, 80, 0.9));
+            border: 5px solid rgba(212, 175, 55, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wall-center {
+            transform: translateZ(0px);
+        }
+
+        .wall-left {
+            transform: rotateY(90deg) translateZ(-400px);
+        }
+
+        .wall-right {
+            transform: rotateY(-90deg) translateZ(-400px);
+        }
+
+        .museum-scene.view-left {
+            transform: rotateY(-90deg);
+        }
+
+        .museum-scene.view-right {
+            transform: rotateY(90deg);
+        }
+
+        .museum-artwork {
+            width: 500px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 8px solid #d4af37;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            animation: artworkGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes artworkGlow {
+            0%, 100% {
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.3);
+                border-color: #d4af37;
+            }
+            50% {
+                box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 80px rgba(212, 175, 55, 0.8);
+                border-color: #ffd700;
+            }
+        }
+
+        .museum-artwork::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 3px;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .museum-artwork:hover {
+            transform: scale(1.15);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9), 0 0 100px rgba(212, 175, 55, 1), 0 0 150px rgba(255, 215, 0, 0.5);
+            animation: none;
+        }
+
+        .art-content {
+            width: 100%;
+            height: 100%;
+        }
+
+        .museum-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .museum-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .museum-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* الموسيقى البصرية */
+        .visual-music-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .visualizer-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 400px;
+            margin: 0 auto 50px;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #visualizerCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .sound-bars {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        .sound-bar {
+            width: 40px;
+            background: linear-gradient(to top, #667eea, #f093fb);
+            border-radius: 10px 10px 0 0;
+            transition: height 0.1s;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+
+        .music-keyboard {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+            flex-wrap: wrap;
+        }
+
+        .piano-key {
+            width: 120px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .piano-key::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .piano-key:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.8);
+        }
+
+        .piano-key:active {
+            transform: translateY(-5px) scale(0.98);
+        }
+
+        .piano-key.active::before {
+            opacity: 0.8;
+        }
+
+        .key-label {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            z-index: 1;
+        }
+
+        .key-emoji {
+            font-size: 3rem;
+            z-index: 1;
+        }
+
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* مصادر التعلم */
+        .learning-section {
+            padding: 100px 50px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .learning-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.5);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .learning-icon {
+            font-size: 5rem;
+            text-align: center;
+            animation: iconBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .learning-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+        }
+
+        .learning-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .learning-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .learning-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .learning-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        /* جزيئات رسم حية */
+        .draw-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: drawParticleFloat 1s ease-out forwards;
+        }
+
+        @keyframes drawParticleFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- خلفية متحركة -->
+   <div id="particle-container"></div>
+  <div class="animated-background"></div>
+  <div class="grid-overlay"></div>
+  <div class="light-beam"></div><!-- كرات طائرة -->
+  <div class="floating-spheres" id="spheresContainer"></div><!-- نصوص الخلفية المتحركة -->
+  <div id="backgroundTexts"></div><!-- شريط التنقل -->
+  <nav id="mainNav">
+   <div class="nav-icon" id="navIcon">
+    <div class="nav-icon-text">
+     🎨
+    </div>
+   </div>
+   <div class="nav-content">
+    <div class="logo" id="siteTitle">
+     🎨 Unistic
+    </div><a href="#hero">الرئيسية</a> 
+    <a href="#famous">الفنانين</a>
+     <a href="#museum">المتحف</a> 
+     <a href="#music">الموسيقى</a>
+       <a href="#game">العب</a>
+        <a href="#learning">تعلّم</a>
+   </div>
+  </nav><!-- قسم البطل -->
+  <section class="hero" id="hero">
+   <h1 class="hero-title" id="heroTitle">🌟 عالم الفن 🌟</h1>
+   <p class="hero-subtitle" id="heroSubtitle">✨ استكشف الإبداع بطريقة سحرية ✨</p>
+   <a href="#gallery" class="cta-button">ابدأ الرحلة 🚀</a>
+  </section><!-- معرض الفن -->
+  <section class="gallery-section" id="gallery">
+   <h2 class="section-title">🎨 معرض الإبداع الفني</h2>
+   <div class="gallery-grid">
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));">
+     <div class="art-emoji">
+      🎨
+     </div>
+     <h3 class="art-title">الرسم الكلاسيكي</h3>
+     <p class="art-desc">اكتشف جمال الفن الكلاسيكي والتقنيات التقليدية</p>
+    </div>
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.3), rgba(245, 87, 108, 0.3));">
+     <div class="art-emoji">
+      🖼️
+     </div>
+     <h3 class="art-title">الفن الحديث</h3>
+     <p class="art-desc">تجربة مبتكرة مع الأساليب الحديثة والمعاصرة</p>
+    </div>
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.3));">
+     <div class="art-emoji">
+      🌈
+     </div>
+     <h3 class="art-title">الألوان النابضة</h3>
+     <p class="art-desc">عالم من الألوان الحية والطاقة المتدفقة</p>
+    </div>
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(17, 153, 142, 0.3), rgba(56, 239, 125, 0.3));">
+     <div class="art-emoji">
+      ✨
+     </div>
+     <h3 class="art-title">السحر التجريدي</h3>
+     <p class="art-desc">أشكال تجريدية تعبر عن المشاعر العميقة</p>
+    </div>
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(250, 112, 154, 0.3), rgba(254, 225, 64, 0.3));">
+     <div class="art-emoji">
+      🎭
+     </div>
+     <h3 class="art-title">الفن التعبيري</h3>
+     <p class="art-desc">تعبيرات فنية قوية تحكي قصصاً مؤثرة</p>
+    </div>
+    <div class="art-card" style="background: linear-gradient(135deg, rgba(142, 45, 226, 0.3), rgba(74, 0, 224, 0.3));">
+     <div class="art-emoji">
+      💻
+     </div>
+     <h3 class="art-title">الفن الرقمي</h3>
+     <p class="art-desc">مستقبل الفن مع التكنولوجيا الحديثة</p>
+    </div>
+   </div>
+  </section><!-- معرض الفنانين المشهورين -->
+  <section class="famous-artists-section" id="famous">
+   <h2 class="section-title">🖼️ معرض الفنون</h2>
+   <div class="artists-gallery">
+    <div class="artist-card">
+     <div class="artist-frame">
+        <img src="image/fan.jpg">
+     </div>
+     <div class="artist-info">
+      <h3 class="artist-name">🌟 ليلة النجوم</h3>
+      <p class="artist-subtitle">فينسنت فان جوخ</p>
+      <p class="artist-desc">تحفة فنية تعبر عن السماء الليلية بطريقة دوامة ساحرة</p>
+     </div>
+    </div>
+    <div class="artist-card">
+        <div class="artist-frame">
+           <img src="image/mona.jpg">
+     </div>
+     <div class="artist-info">
+      <h3 class="artist-name">😊 الموناليزا</h3>
+      <p class="artist-subtitle">ليوناردو دافنشي</p>
+      <p class="artist-desc">الابتسامة الغامضة الأكثر شهرة في تاريخ الفن</p>
+     </div>
+    </div>
+    <div class="artist-card">
+     <div class="artist-frame">
+        <img src="image/cloud.jpg">
+     </div>
+     <div class="artist-info">
+      <h3 class="artist-name">🌺 زنابق الماء</h3>
+      <p class="artist-subtitle">كلود مونيه</p>
+      <p class="artist-desc">جمال الطبيعة بأسلوب الانطباعية الساحر</p>
+     </div>
+    </div>
+    <div class="artist-card">
+     <div class="artist-frame">
+        <img src="image/bablo.jpg">
+     </div>
+     <div class="artist-info">
+      <h3 class="artist-name">🎨 التكعيبية</h3>
+      <p class="artist-subtitle">بابلو بيكاسو</p>
+      <p class="artist-desc">ثورة فنية تحلل الأشكال إلى مكعبات وهندسيات</p>
+     </div>
+    </div>
+   </div>
+    </section><!-- معرض ثلاثي الأبعاد -->
+  <section class="carousel-3d" id="carousel">
+   <h2 class="section-title">🎪 المعرض الدوار </h2>
+   <div class="carousel-container" id="carouselContainer"></div>
+
+  </section><!-- المتحف الخيالي ثلاثي الأبعاد -->
+  <section class="museum-3d-section" id="museum">
+   <h2 class="section-title">🏛️ المتحف الخيالي</h2>
+   <div class="museum-info">
+    <p class="museum-intro">✨ اكتشف متحفاً خيالياً مليئاً بالأعمال الفنية المتحركة والتفاعلية! استخدم الأسهم للتنقل ⬅️➡️</p>
+   </div>
+   <div class="museum-container">
+    <div class="museum-scene" id="museumScene">
+     <div class="museum-wall wall-center">
+      <div class="museum-artwork art-1">
+       <div class="art-content">
+        <svg viewbox="0 0 200 200" width="100%" height="100%">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#667eea" stroke-width="4">
+          <animate attributename="r" values="60;80;60" dur="3s" repeatcount="indefinite" />
+         </circle> <circle cx="100" cy="100" r="60" fill="none" stroke="#f093fb" stroke-width="4">
+          <animate attributename="r" values="80;60;80" dur="3s" repeatcount="indefinite" />
+         </circle> <circle cx="100" cy="100" r="40" fill="#4facfe">
+          <animate attributename="r" values="30;40;30" dur="2s" repeatcount="indefinite" />
+         </circle>
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="museum-wall wall-left">
+      <div class="museum-artwork art-2">
+       <div class="art-content">
+        <svg viewbox="0 0 200 200" width="100%" height="100%"><polygon points="100,20 180,180 20,180" fill="#fbbf24">
+          <animatetransform attributename="transform" type="rotate" from="0 100 100" to="360 100 100" dur="8s" repeatcount="indefinite" />
+         </polygon> <polygon points="100,60 140,140 60,140" fill="#f59e0b">
+          <animatetransform attributename="transform" type="rotate" from="360 100 100" to="0 100 100" dur="6s" repeatcount="indefinite" />
+         </polygon>
+        </svg>
+       </div>
+      </div>
+     </div>
+     <div class="museum-wall wall-right">
+      <div class="museum-artwork art-3">
+       <div class="art-content">
+        <svg viewbox="0 0 200 200" width="100%" height="100%">
+            <rect x="20" y="20" width="160" height="160" fill="none" stroke="#10b981" stroke-width="4">
+          <animatetransform attributename="transform" type="scale" values="1;1.1;1" dur="2s" repeatcount="indefinite" additive="sum" />
+         </rect> <rect x="60" y="60" width="80" height="80" fill="#34d399">
+          <animatetransform attributename="transform" type="rotate" from="0 100 100" to="360 100 100" dur="10s" repeatcount="indefinite" />
+         </rect>
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="museum-controls">
+    <button class="museum-btn" id="museumLeft">⬅️ اليسار</button> 
+    <button class="museum-btn" id="museumCenter">🎯 المركز</button>
+     <button class="museum-btn" id="museumRight">اليمين ➡️</button>
+    </div>
+   </div>
+  </section><!-- الموسيقى البصرية التفاعلية -->
+  <section class="visual-music-section" id="music">
+   <h2 class="section-title">🎵 الموسيقى البصرية التفاعلية</h2>
+   <div class="music-info">
+    <p class="music-intro">🎹 انقر على المفاتيح لإنشاء موسيقى بصرية ساحرة! كل نقرة تخلق لوناً وصوتاً فريداً</p>
+   </div>
+   <div class="visualizer-container">
+     <canvas id="visualizerCanvas"></canvas>
+    <div class="sound-bars" id="soundBars"></div>
+   </div>
+   <div class="music-keyboard">
+    <div class="piano-key" data-note="A" data-freq="261.63" data-color="#ef4444">
+        <span class="key-label">A</span> <span class="key-emoji">❤️</span>
+    </div>
+    <div class="piano-key" data-note="B" data-freq="293.66" data-color="#f97316">
+        <span class="key-label">B</span> <span class="key-emoji">🧡</span>
+    </div>
+    <div class="piano-key" data-note="C" data-freq="329.63" data-color="#fbbf24">
+        <span class="key-label">C</span> <span class="key-emoji">💛</span>
+    </div>
+    <div class="piano-key" data-note="D" data-freq="349.23" data-color="#10b981">
+        <span class="key-label">D</span> <span class="key-emoji">💚</span>
+    </div>
+    <div class="piano-key" data-note="E" data-freq="392.00" data-color="#3b82f6">
+        <span class="key-label">E</span> <span class="key-emoji">💙</span>
+    </div>
+    <div class="piano-key" data-note="F" data-freq="440.00" data-color="#8b5cf6">
+        <span class="key-label">F</span> <span class="key-emoji">💜</span>
+    </div>
+    <div class="piano-key" data-note="G" data-freq="493.88" data-color="#ec4899">
+        <span class="key-label">G</span> <span class="key-emoji">💗</span>
+    </div>
+   </div>
+   <div class="music-controls">
+     <button class="control-btn" id="clearVisualizer">🗑️ امسح</button>
+     <button class="control-btn" id="autoPlay">🎼 تشغيل تلقائي</button>
+   </div>
+  </section><!-- لعبة مطابقة -->
+  <section class="game-section" id="game">
+   <h2 class="section-title">🎮 لعبة مطابقة الرموز</h2>
+   <div class="score-board">
+    <div class="score-item">
+     المحاولات: <span id="moves">0</span>
+    </div>
+    <div class="score-item">
+     المطابقات: <span id="matches">0</span>
+    </div>
+   </div>
+   <div class="game-board" id="gameBoard"></div>
+   <div style="text-align: center; margin-top: 30px;"><button class="control-btn" id="resetGame">🔄 لعبة جديدة</button>
+   </div>
+    </section><!-- لوحة الرسم -->
+  <section class="canvas-section" id="canvas">
+   <h2 class="section-title">🖌️ لوحة الرسم السحرية</h2>
+   <canvas id="drawingCanvas"></canvas>
+   <div class="controls">
+    <div class="color-picker">
+     <div class="color-option active" style="background: #ff006e;" data-color="#ff006e"></div>
+     <div class="color-option" style="background: #667eea;" data-color="#667eea"></div>
+     <div class="color-option" style="background: #4facfe;" data-color="#4facfe"></div>
+     <div class="color-option" style="background: #00f2fe;" data-color="#00f2fe"></div>
+     <div class="color-option" style="background: #38ef7d;" data-color="#38ef7d"></div>
+     <div class="color-option" style="background: #fe8c00;" data-color="#fe8c00"></div>
+     <div class="color-option" style="background: #8b5cf6;" data-color="#8b5cf6"></div>
+     <div class="color-option" style="background: #ec4899;" data-color="#ec4899"></div>
+     <div class="color-option" style="background: #000000;" data-color="#000000"></div>
+     <div class="color-option" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 200% 200%;" data-color="rainbow" title="قوس قزح 🌈"></div>
+    </div><button class="control-btn" id="brushSize" title="حجم الفرشاة">🖌️ عادي</button>
+     <button class="control-btn" id="sprayMode" title="رذاذ">💨 رذاذ</button> 
+     <button class="control-btn" id="glitterMode" title="بريق">✨ بريق</button>
+      <button class="control-btn" id="neonMode" title="نيون">💡 نيون</button>
+       <button class="control-btn" id="clearCanvas">🗑️ امسح</button> 
+       <button class="control-btn" id="downloadCanvas">💾 حفظ</button>
+   </div>
+    </section><!-- مصادر التعلم -->
+  <section class="learning-section" id="learning">
+   <h2 class="section-title">📚 مصادر تعلم الفنون</h2>
+   <div class="learning-intro">
+    <p>🎓 استكشف أفضل المصادر العالمية لتعلم الفنون والإبداع</p>
+   </div>
+   <div class="learning-grid">
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3));">
+     <div class="learning-icon">
+      🎨
+     </div>
+     <h3 class="learning-title">Khan Academy - الفنون</h3>
+     <p class="learning-desc">دروس مجانية شاملة في تاريخ الفن والرسم والتصميم من الصفر</p>
+     <div class="learning-tags"><span class="tag">مجاني</span> <span class="tag">عربي</span> <span class="tag">فيديو</span>
+     </div><a href="https://www.khanacademy.org/humanities/art-history" target="_blank" rel="noopener noreferrer" class="learning-btn"> ابدأ التعلم 🚀 </a>
+    </div>
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));">
+     <div class="learning-icon">
+      🖼️
+     </div>
+     <h3 class="learning-title">Google Arts &amp; Culture</h3>
+     <p class="learning-desc">استكشف آلاف المتاحف والمعارض الفنية العالمية من منزلك</p>
+     <div class="learning-tags"><span class="tag">مجاني</span> <span class="tag">جولات 3D</span> <span class="tag">متاحف</span>
+     </div><a href="https://artsandculture.google.com/" target="_blank" rel="noopener noreferrer" class="learning-btn"> استكشف الآن 🌍 </a>
+    </div>
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3));">
+     <div class="learning-icon">
+      ✏️
+     </div>
+     <h3 class="learning-title">Skillshare - الرسم</h3>
+     <p class="learning-desc">دورات احترافية في الرسم الرقمي والتقليدي والتصميم الجرافيكي</p>
+     <div class="learning-tags"><span class="tag">مدفوع</span> <span class="tag">احترافي</span> <span class="tag">شهادات</span>
+     </div><a href="https://www.skillshare.com/browse/art" target="_blank" rel="noopener noreferrer" class="learning-btn"> اكتشف الدورات 📖 </a>
+    </div>
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(124, 58, 237, 0.3));">
+     <div class="learning-icon">
+      🎭
+     </div>
+     <h3 class="learning-title">Coursera - تاريخ الفن</h3>
+     <p class="learning-desc">دورات جامعية معتمدة في تاريخ الفن والفنون الجميلة</p>
+     <div class="learning-tags"><span class="tag">جامعي</span> <span class="tag">شهادات</span> <span class="tag">متقدم</span>
+     </div><a href="https://www.coursera.org/courses?query=art%20history" target="_blank" rel="noopener noreferrer" class="learning-btn"> تصفح الدورات 🎓 </a>
+    </div>
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(219, 39, 119, 0.3));">
+     <div class="learning-icon">
+      🖌️
+     </div>
+     <h3 class="learning-title">Proko - رسم الشخصيات</h3>
+     <p class="learning-desc">تعلم رسم الشخصيات والأناتومي بأسلوب احترافي ومفصل</p>
+     <div class="learning-tags"><span class="tag">احترافي</span> <span class="tag">فيديو</span> <span class="tag">تمارين</span>
+     </div><a href="https://www.proko.com/" target="_blank" rel="noopener noreferrer" class="learning-btn"> ابدأ الرسم ✍️ </a>
+    </div>
+    <div class="learning-card" style="background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.3));">
+     <div class="learning-icon">
+      💻
+     </div>
+     <h3 class="learning-title">Udemy - الفن الرقمي</h3>
+     <p class="learning-desc">دورات شاملة في البرامج الفنية مثل Photoshop وIllustrator</p>
+     <div class="learning-tags"><span class="tag">برامج</span> <span class="tag">عملي</span> <span class="tag">مشاريع</span>
+     </div><a href="https://www.udemy.com/courses/design/" target="_blank" rel="noopener noreferrer" class="learning-btn"> تعلم التصميم 🎨 </a>
+    </div>
+   </div>
+  </section><!-- تذييل -->
+  <footer>
+   <p>✨ حيث يلتقي الخيال بالواقع ✨</p>
+   <p style="margin-top: 20px; font-size: 1.2rem;">Unistic © 2025</p>
+  </footer>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            site_title: "Unistic",
+            hero_title: "🌟 عالم الفن الحي 🌟",
+            hero_subtitle: "✨ استكشف الإبداع بطريقة سحرية ✨"
+        };
+
+        // Element SDK
+        async function onConfigChange(config) {
+            document.getElementById('siteTitle').textContent = `🎨 ${config.site_title || defaultConfig.site_title}`;
+            document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // شريط التنقل الذكي
+        const mainNav = document.getElementById('mainNav');
+        const navIcon = document.getElementById('navIcon');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 300) {
+                mainNav.classList.add('minimized');
+                mainNav.classList.remove('expanded');
+            } else {
+                mainNav.classList.remove('minimized');
+                mainNav.classList.remove('expanded');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        navIcon.addEventListener('click', () => {
+            mainNav.classList.toggle('expanded');
+            mainNav.classList.toggle('minimized');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mainNav.contains(e.target) && mainNav.classList.contains('expanded')) {
+                mainNav.classList.add('minimized');
+                mainNav.classList.remove('expanded');
+            }
+        });
+
+        // إنشاء الكرات الطائرة
+        const spheresContainer = document.getElementById('spheresContainer');
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe', '#38ef7d'];
+        
+        for (let i = 0; i < 15; i++) {
+            const sphere = document.createElement('div');
+            sphere.className = 'sphere';
+            sphere.style.width = Math.random() * 150 + 50 + 'px';
+            sphere.style.height = sphere.style.width;
+            sphere.style.left = Math.random() * 100 + '%';
+            sphere.style.top = Math.random() * 100 + '%';
+            sphere.style.background = `radial-gradient(circle at 30% 30%, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+            sphere.style.animationDelay = Math.random() * 5 + 's';
+            sphere.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            spheresContainer.appendChild(sphere);
+        }
+
+        // إنشاء جزيئات متطايرة مستمرة
+        setInterval(() => {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = '0s';
+            particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 3000);
+        }, 200);
+
+        // إنشاء جزيئات نصية متحركة مستمرة مع الخلفية
+        const textParticles = ['🎨', '✨', '🌟', '💫', '🎭', '🖼️', '🌈', 'ART', 'CREATIVE', 'DESIGN', 'COLOR', 'UNISTIC', 'فن', 'إبداع', 'لون', 'تصميم', 'يونستك'];
+        
+        function createContinuousTextParticles() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const textParticle = document.createElement('div');
+                    textParticle.className = 'text-particle';
+                    textParticle.textContent = textParticles[Math.floor(Math.random() * textParticles.length)];
+                    textParticle.style.left = Math.random() * 100 + '%';
+                    textParticle.style.top = Math.random() * 100 + '%';
+                    textParticle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    textParticle.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                    document.body.appendChild(textParticle);
+                    setTimeout(() => textParticle.remove(), 4000);
+                }, i * 200);
+            }
+        }
+        
+        createContinuousTextParticles();
+        setInterval(createContinuousTextParticles, 4000);
+
+        // نصوص الخلفية الكبيرة المتحركة
+        const bgTextsContainer = document.getElementById('backgroundTexts');
+        const bgWords = ['UNISTIC', 'ART', 'CREATIVE', 'DESIGN', 'COLOR', 'MAGIC', 'فن', 'إبداع', 'سحر', 'ألوان'];
+        
+        bgWords.forEach((word, index) => {
+            const bgText = document.createElement('div');
+            bgText.className = 'background-text';
+            bgText.textContent = word;
+            bgText.style.left = (Math.random() * 80) + '%';
+            bgText.style.top = (Math.random() * 80 + index * 10) + '%';
+            bgText.style.animationDelay = (index * 0.5) + 's';
+            bgTextsContainer.appendChild(bgText);
+        });
+
+        // لوحة الرسم المحسّنة
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        let isDrawing = false;
+        let currentColor = '#ff006e';
+        let lastX = 0;
+        let lastY = 0;
+        let brushMode = 'normal';
+        let brushSize = 12;
+        let isRainbowMode = false;
+        let hue = 0;
+
+        function getRainbowColor() {
+            hue = (hue + 2) % 360;
+            return `hsl(${hue}, 100%, 60%)`;
+        }
+
+        function drawSpray(x, y, color) {
+            for (let i = 0; i < 25; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random() * 35;
+                const px = x + Math.cos(angle) * radius;
+                const py = y + Math.sin(angle) * radius;
+                ctx.fillStyle = color;
+                ctx.globalAlpha = Math.random() * 0.7 + 0.2;
+                ctx.beginPath();
+                ctx.arc(px, py, Math.random() * 4 + 1, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // جزيئات حية تطير من اللوحة
+                if (Math.random() > 0.8) {
+                    createDrawParticle(px, py, color);
+                }
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function drawGlitter(x, y, color) {
+            for (let i = 0; i < 20; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random() * 30;
+                const px = x + Math.cos(angle) * radius;
+                const py = y + Math.sin(angle) * radius;
+                const size = Math.random() * 5 + 2;
+                
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(Math.random() * Math.PI);
+                
+                ctx.fillStyle = color;
+                ctx.globalAlpha = Math.random() * 0.9 + 0.1;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = color;
+                ctx.beginPath();
+                for (let j = 0; j < 5; j++) {
+                    ctx.lineTo(Math.cos((j * 4 * Math.PI) / 5) * size, Math.sin((j * 4 * Math.PI) / 5) * size);
+                }
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.restore();
+                
+                // جزيئات براقة تطير
+                if (Math.random() > 0.7) {
+                    createDrawParticle(px, py, color, '✨');
+                }
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function drawNeon(x1, y1, x2, y2, color) {
+            const layers = [
+                { width: 30, alpha: 0.08 },
+                { width: 20, alpha: 0.2 },
+                { width: 12, alpha: 0.5 },
+                { width: 4, alpha: 1 }
+            ];
+            
+            layers.forEach(layer => {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = layer.width;
+                ctx.globalAlpha = layer.alpha;
+                ctx.shadowBlur = 50;
+                ctx.shadowColor = color;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
+            
+            // جزيئات نيون متوهجة
+            if (Math.random() > 0.85) {
+                createDrawParticle(x2, y2, color, '💡');
+            }
+        }
+
+        // إنشاء جزيئات حية من الرسم
+        function createDrawParticle(x, y, color, emoji = null) {
+            const rect = canvas.getBoundingClientRect();
+            const particle = document.createElement('div');
+            particle.className = 'draw-particle';
+            particle.textContent = emoji || ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+            particle.style.left = (rect.left + x) + 'px';
+            particle.style.top = (rect.top + y) + 'px';
+            particle.style.color = color;
+            particle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = -Math.random() * 150 - 50;
+            particle.style.setProperty('--tx', tx + 'px');
+            particle.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 1000);
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const drawColor = isRainbowMode ? getRainbowColor() : currentColor;
+
+            if (brushMode === 'spray') {
+                drawSpray(x, y, drawColor);
+            } else if (brushMode === 'glitter') {
+                drawGlitter(x, y, drawColor);
+            } else if (brushMode === 'neon') {
+                drawNeon(lastX, lastY, x, y, drawColor);
+            } else {
+                // رسم عادي محسّن مع تأثيرات
+                ctx.strokeStyle = drawColor;
+                ctx.lineWidth = brushSize;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.shadowBlur = 35;
+                ctx.shadowColor = drawColor;
+
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                // توهج إضافي
+                ctx.lineWidth = brushSize + 10;
+                ctx.globalAlpha = 0.12;
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                // جزيئات متطايرة حول الفرشاة
+                for (let i = 0; i < 4; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 35;
+                    const px = x + Math.cos(angle) * distance;
+                    const py = y + Math.sin(angle) * distance;
+                    const size = Math.random() * 6 + 2;
+                    
+                    ctx.globalAlpha = Math.random() * 0.7 + 0.2;
+                    ctx.fillStyle = drawColor;
+                    ctx.beginPath();
+                    ctx.arc(px, py, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                // جزيئات خارج اللوحة
+                if (Math.random() > 0.9) {
+                    createDrawParticle(x, y, drawColor);
+                }
+            }
+
+            lastX = x;
+            lastY = y;
+        });
+
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+        // Touch events للموبايل
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+
+            const drawColor = isRainbowMode ? getRainbowColor() : currentColor;
+
+            if (brushMode === 'spray') {
+                drawSpray(x, y, drawColor);
+            } else if (brushMode === 'glitter') {
+                drawGlitter(x, y, drawColor);
+            } else if (brushMode === 'neon') {
+                drawNeon(lastX, lastY, x, y, drawColor);
+            } else {
+                ctx.strokeStyle = drawColor;
+                ctx.lineWidth = brushSize;
+                ctx.lineCap = 'round';
+                ctx.shadowBlur = 25;
+                ctx.shadowColor = drawColor;
+
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            lastX = x;
+            lastY = y;
+        });
+
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        // اختيار الألوان
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+                const color = option.dataset.color;
+                if (color === 'rainbow') {
+                    isRainbowMode = true;
+                    currentColor = '#ff006e';
+                } else {
+                    isRainbowMode = false;
+                    currentColor = color;
+                }
+            });
+        });
+
+        // أزرار أنماط الفرشاة
+        document.getElementById('brushSize').addEventListener('click', function() {
+            const sizes = [8, 12, 20, 30];
+            const labels = ['رفيع', 'عادي', 'عريض', 'ضخم'];
+            const currentIndex = sizes.indexOf(brushSize);
+            const nextIndex = (currentIndex + 1) % sizes.length;
+            brushSize = sizes[nextIndex];
+            this.textContent = `🖌️ ${labels[nextIndex]}`;
+            brushMode = 'normal';
+            this.classList.remove('active-mode');
+        });
+
+        document.getElementById('sprayMode').addEventListener('click', function() {
+            brushMode = brushMode === 'spray' ? 'normal' : 'spray';
+            this.classList.toggle('active-mode');
+            if (brushMode !== 'spray') {
+                document.getElementById('glitterMode').classList.remove('active-mode');
+                document.getElementById('neonMode').classList.remove('active-mode');
+            }
+        });
+
+        document.getElementById('glitterMode').addEventListener('click', function() {
+            brushMode = brushMode === 'glitter' ? 'normal' : 'glitter';
+            this.classList.toggle('active-mode');
+            if (brushMode !== 'glitter') {
+                document.getElementById('sprayMode').classList.remove('active-mode');
+                document.getElementById('neonMode').classList.remove('active-mode');
+            }
+        });
+
+        document.getElementById('neonMode').addEventListener('click', function() {
+            brushMode = brushMode === 'neon' ? 'normal' : 'neon';
+            this.classList.toggle('active-mode');
+            if (brushMode !== 'neon') {
+                document.getElementById('sprayMode').classList.remove('active-mode');
+                document.getElementById('glitterMode').classList.remove('active-mode');
+            }
+        });
+
+        // مسح اللوحة
+        document.getElementById('clearCanvas').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        // تحميل الرسم
+        document.getElementById('downloadCanvas').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'unistic-artwork.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+
+        // المعرض الدوار ثلاثي الأبعاد
+        const carouselContainer = document.getElementById('carouselContainer');
+        const emojis = ['🎨', '🖼️', '🌈', '✨', '🎭', '💫', '🌟', '💎'];
+        const radius = 400;
+
+        emojis.forEach((emoji, index) => {
+            const item = document.createElement('div');
+            item.className = 'carousel-item';
+            item.textContent = emoji;
+            const angle = (360 / emojis.length) * index;
+            const transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+            item.style.transform = transform;
+            carouselContainer.appendChild(item);
+        });
+
+        // لعبة المطابقة
+        const gameEmojis = ['🎨', '🖼️', '🌈', '✨', '🎭', '💫', '🌟', '💎'];
+        let gameCards = [...gameEmojis, ...gameEmojis];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createGameBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            gameCards = shuffleArray([...gameEmojis, ...gameEmojis]);
+            matchedPairs = 0;
+            moves = 0;
+            flippedCards = [];
+            
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('matches').textContent = '0';
+
+            gameCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.textContent = '❓';
+                card.addEventListener('click', flipCard);
+                gameBoard.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length >= 2) return;
+            if (this.classList.contains('matched')) return;
+            if (flippedCards.includes(this)) return;
+
+            this.classList.add('flipped');
+            this.textContent = this.dataset.emoji;
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('matches').textContent = matchedPairs;
+                flippedCards = [];
+
+                if (matchedPairs === gameEmojis.length) {
+                    setTimeout(() => {
+                        const message = document.createElement('div');
+                        message.style.cssText = `
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            background: linear-gradient(135deg, #667eea, #764ba2);
+                            padding: 40px 80px;
+                            border-radius: 30px;
+                            font-size: 2.5rem;
+                            font-weight: bold;
+                            z-index: 10000;
+                            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+                            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                        `;
+                        message.textContent = `🎉 مبروك! فزت في ${moves} محاولة!`;
+                        document.body.appendChild(message);
+
+                        setTimeout(() => message.remove(), 3000);
+                    }, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '❓';
+                    card2.textContent = '❓';
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        document.getElementById('resetGame').addEventListener('click', createGameBoard);
+        createGameBoard();
+
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // تأثير الماوس على البطاقات
+        document.querySelectorAll('.art-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-30px) scale(1.1) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+
+            card.addEventListener('click', (e) => {
+                for (let i = 0; i < 15; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'text-particle';
+                    sparkle.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+                    sparkle.style.left = e.clientX + 'px';
+                    sparkle.style.top = e.clientY + 'px';
+                    sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 4000);
+                }
+            });
+        });
+
+        // Resize canvas
+        window.addEventListener('resize', () => {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            ctx.putImageData(imgData, 0, 0);
+        });
+
+        // المتحف ثلاثي الأبعاد
+        const museumScene = document.getElementById('museumScene');
+        const museumLeft = document.getElementById('museumLeft');
+        const museumCenter = document.getElementById('museumCenter');
+        const museumRight = document.getElementById('museumRight');
+
+        museumLeft.addEventListener('click', () => {
+            museumScene.className = 'museum-scene view-left';
+        });
+
+        museumCenter.addEventListener('click', () => {
+            museumScene.className = 'museum-scene';
+        });
+
+        museumRight.addEventListener('click', () => {
+            museumScene.className = 'museum-scene view-right';
+        });
+
+        // الموسيقى البصرية
+        const visualizerCanvas = document.getElementById('visualizerCanvas');
+        const vizCtx = visualizerCanvas.getContext('2d');
+        visualizerCanvas.width = visualizerCanvas.offsetWidth;
+        visualizerCanvas.height = visualizerCanvas.offsetHeight;
+
+        const soundBars = document.getElementById('soundBars');
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'sound-bar';
+            bar.style.height = '20px';
+            soundBars.appendChild(bar);
+        }
+
+        const notes = {
+  A: new Audio('sounds/A.wav'),
+  B: new Audio('sounds/B.wav'),
+  C: new Audio('sounds/C.wav'),
+  D: new Audio('sounds/D.wav'),
+  E: new Audio('sounds/E.wav'),
+  F: new Audio('sounds/F.wav'),
+  G: new Audio('sounds/G.wav')
+};
+
+document.querySelectorAll('.piano-key').forEach(key => {
+  key.addEventListener('click', () => {
+    const note = key.dataset.note;
+    notes[note].currentTime = 0
+    
+     // يبدأ من البداية
+    notes[note].play();
+
+    // تأثير بصري عند الضغط
+    key.style.backgroundColor = key.dataset.color;
+    setTimeout(() => key.style.backgroundColor = "", 200);
+  });
+});
+
+
+const autoPlayBtn = document.getElementById("autoPlay");
+const notesList = ["A", "B", "C", "D", "E", "F", "G"];
+
+let autoPlayIntervalRandom = null;   // للتشغيل العشوائي
+let autoPlayIntervalSequence = null; // للتشغيل بالترتيب
+
+// تشغيل عشوائي
+autoPlayBtn.addEventListener("click", () => {
+  if (autoPlayIntervalRandom) {
+    clearInterval(autoPlayIntervalRandom);
+    autoPlayIntervalRandom = null;
+    autoPlayBtn.textContent = "🎼 تشغيل تلقائي";
+    Object.values(notes).forEach(audio => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
+    return;
+  }
+
+  autoPlayBtn.textContent = "⏹️ إيقاف";
+  autoPlayIntervalRandom = setInterval(() => {
+    const randomNote = notesList[Math.floor(Math.random() * notesList.length)];
+    const audio = notes[randomNote];
+    audio.currentTime = 0;
+    audio.play();
+
+    // تأثير بصري على المفتاح
+    const key = document.querySelector(`.piano-key[data-note="${randomNote}"]`);
+    key.style.backgroundColor = key.dataset.color;
+    setTimeout(() => key.style.backgroundColor = "", 300);
+  }, 700); // كل 0.7 ثانية يعزف نغمة جديدة
+});
+     
+
+        const bars = document.querySelectorAll('.sound-bar');
+        let particles = [];
+        let autoPlayInterval = null;
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 20 + 10;
+                this.vx = (Math.random() - 0.5) * 4;
+                this.vy = (Math.random() - 0.5) * 4;
+                this.life = 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.life -= 0.01;
+                this.radius *= 0.98;
+            }
+
+            draw() {
+                vizCtx.globalAlpha = this.life;
+                vizCtx.beginPath();
+                vizCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                const gradient = vizCtx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                gradient.addColorStop(0, this.color);
+                gradient.addColorStop(1, 'transparent');
+                vizCtx.fillStyle = gradient;
+                vizCtx.fill();
+                vizCtx.globalAlpha = 1;
+            }
+        }
+
+        function animateVisualizer() {
+            vizCtx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            vizCtx.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animateVisualizer);
+        }
+
+        animateVisualizer();
+
+        function playNote(key) {
+            const color = key.dataset.color;
+            const freq = parseFloat(key.dataset.freq);
+
+            for (let i = 0; i < 10; i++) {
+                particles.push(new Particle(
+                    Math.random() * visualizerCanvas.width,
+                    Math.random() * visualizerCanvas.height,
+                    color
+                ));
+            }
+
+            const intensity = (freq / 500) * 150 + 50;
+            bars.forEach((bar, index) => {
+                const delay = index * 20;
+                setTimeout(() => {
+                    bar.style.height = intensity + 'px';
+                    bar.style.background = `linear-gradient(to top, ${color}, #f093fb)`;
+                    setTimeout(() => {
+                        bar.style.height = '20px';
+                    }, 200);
+                }, delay);
+            });
+
+            key.classList.add('active');
+            key.style.setProperty('--key-color', color);
+            key.style.background = color;
+            setTimeout(() => {
+                key.classList.remove('active');
+                key.style.background = 'rgba(255, 255, 255, 0.1)';
+            }, 300);
+        }
+
+        document.querySelectorAll('.piano-key').forEach(key => {
+            key.addEventListener('click', () => {
+                playNote(key);
+            });
+        });
+
+        document.getElementById('clearVisualizer').addEventListener('click', () => {
+            vizCtx.fillStyle = 'rgba(0, 0, 0, 1)';
+            vizCtx.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+            particles = [];
+        });
+
+        let isAutoPlaying = false;
+        document.getElementById('autoPlay').addEventListener('click', () => {
+            if (isAutoPlaying) {
+                clearInterval(autoPlayInterval);
+                isAutoPlaying = false;
+                document.getElementById('autoPlay').textContent = '🎼 تشغيل تلقائي';
+            } else {
+                isAutoPlaying = true;
+                document.getElementById('autoPlay').textContent = '⏸️ إيقاف';
+                const keys = document.querySelectorAll('.piano-key');
+                let index = 0;
+                autoPlayInterval = setInterval(() => {
+                    playNote(keys[index]);
+                    index = (index + 1) % keys.length;
+                }, 500);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            visualizerCanvas.width = visualizerCanvas.offsetWidth;
+            visualizerCanvas.height = visualizerCanvas.offsetHeight;
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;
+    if(b){var d=b.createElement('script');
+    d.innerHTML="window.__CF$cv$params={r:'9a95e459a5d3e898',t:'MTc2NDk2MjMzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+    b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');
+    a.height=1;a.width=1;
+    a.style.position='absolute';
+    a.style.top=0;
+    a.style.left=0;
+    a.style.border='none';
+    a.style.visibility='hidden';
+    document.body.appendChild(a);
+    if('loading'!==document.readyState)c();
+    else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);
+    else{var e=document.onreadystatechange||function(){};
+    document.onreadystatechange=function(b){e(b);
+        'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
